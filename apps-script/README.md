@@ -35,7 +35,7 @@ Envie `POST` para `/exec` com corpo `application/x-www-form-urlencoded`. No nave
 | `create_story` | `title` e `body` obrigatórios. `image_url` e `request_id` opcionais. | `story` com o ID gerado e os contadores zerados em uma nova publicação. |
 | `set_reaction` | `id`, `voter_id` e `reaction`. | `id`, `reaction`, `likes` e `dislikes` atualizados. |
 
-- Na publicação, o título aceita até 64 caracteres e o texto até 320. O link aceita até 128 caracteres e usa HTTP ou HTTPS. Gere um `request_id` com `crypto.randomUUID()` para cada novo relato e reutilize-o ao repetir o mesmo envio após uma falha de rede.
+- Na publicação, o título aceita até 64 caracteres e o texto até 320. O link da imagem é opcional e deve usar HTTP ou HTTPS. Gere um `request_id` com `crypto.randomUUID()` para cada novo relato e reutilize-o ao repetir o mesmo envio após uma falha de rede.
 - Para reagir, reutilize o mesmo UUID v4 anônimo de navegador em `voter_id`. Envie `like` para curtir, `dislike` para trocar para dislike ou `none` para remover. Repetir o mesmo estado mantém a contagem. O site guarda o UUID e a reação por ID nos cookies.
 - As falhas retornam `{ "ok": false, "error": { "code": "...", "message": "..." } }`. Confira `ok` no JSON ao processar a resposta.
 

@@ -516,8 +516,8 @@ async function SubmitStory(event) {
 
     title_field.setCustomValidity(title && title.length <= title_field.maxLength ? "" : "Preencha o título com até 64 caracteres.");
     body_field.setCustomValidity(body && body.length <= body_field.maxLength ? "" : "Preencha o relato com até 320 caracteres.");
-    image_field.setCustomValidity(!image_url || (image_url.length <= image_field.maxLength && ReadImageUrl(image_url))
-        ? "" : "Informe um link HTTP ou HTTPS com até 128 caracteres.");
+    image_field.setCustomValidity(!image_url || ReadImageUrl(image_url)
+        ? "" : "Informe um link HTTP ou HTTPS.");
     if (!write_form.reportValidity()) {
         return;
     }

@@ -8,7 +8,6 @@ const STORY_COLUMN_COUNT = 6;
 const COUNTER_COLUMN = 5;
 const MAX_TITLE_LENGTH = 64;
 const MAX_BODY_LENGTH = 320;
-const MAX_IMAGE_URL_LENGTH = 128;
 const STORY_ID_PATTERN = /^[A-Za-z0-9+/]{8}$/;
 const UUID_PATTERN = /^[a-f0-9]{8}-[a-f0-9]{4}-4[a-f0-9]{3}-[89ab][a-f0-9]{3}-[a-f0-9]{12}$/i;
 const IMAGE_URL_PATTERN = /^https?:\/\/(?:\[[a-f0-9:.]+\]|[a-z0-9\u0080-\uffff][a-z0-9.\u0080-\uffff-]*)(?::\d{1,5})?(?:[/?#][^\s\\]*)?$/i;
@@ -129,8 +128,8 @@ function CreateStory(parameters) {
     if (!body || body.length > MAX_BODY_LENGTH) {
         throw new RequestError("INVALID_BODY", `O relato deve ter entre 1 e ${MAX_BODY_LENGTH} caracteres.`);
     }
-    if (image_url && (image_url.length > MAX_IMAGE_URL_LENGTH || !IMAGE_URL_PATTERN.test(image_url))) {
-        throw new RequestError("INVALID_IMAGE_URL", `Informe um link HTTP ou HTTPS com até ${MAX_IMAGE_URL_LENGTH} caracteres.`);
+    if (image_url && !IMAGE_URL_PATTERN.test(image_url)) {
+        throw new RequestError("INVALID_IMAGE_URL", "Informe um link HTTP ou HTTPS.");
     }
     if (request_id && !UUID_PATTERN.test(request_id)) {
         throw new RequestError("INVALID_REQUEST_ID", "Use um UUID v4 como identificador do envio.");
