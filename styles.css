@@ -50,6 +50,7 @@
 }
 
 *, *::before, *::after { box-sizing: border-box; }
+[hidden] { display: none !important; }
 
 body {
     margin: 0;
@@ -61,6 +62,7 @@ body {
 h1, h2, p { margin: 0; }
 button, input, select, textarea { color: inherit; font: inherit; }
 button, select, summary, label:has(input[type="checkbox"]) { cursor: pointer; }
+button:disabled, button[aria-disabled="true"] { cursor: wait; opacity: .7; }
 a { color: inherit; }
 
 :focus-visible {
@@ -270,13 +272,26 @@ a { color: inherit; }
     background: var(--surface);
 }
 
+.SearchSubmit {
+    display: grid;
+    width: 2.35rem;
+    flex: 0 0 auto;
+    place-items: center;
+    padding: 0;
+    border: 0;
+    border-radius: .55rem;
+    background: transparent;
+    color: var(--accent);
+}
+
+.SearchSubmit:hover { background: var(--clay); }
+
 .SearchField {
     display: flex;
     min-width: 0;
     flex: 1;
     align-items: center;
-    gap: .65rem;
-    padding-inline: .65rem .3rem;
+    padding-inline: .15rem .3rem;
     color: var(--muted);
 }
 
@@ -335,13 +350,35 @@ a { color: inherit; }
     letter-spacing: -.045em;
 }
 
-.SectionHeader p, .DemoLabel {
+.SectionHeader p {
     margin-top: .4rem;
     color: var(--muted);
     font-size: .875rem;
 }
 
-.DemoLabel { font-size: .8rem; }
+.PageNotice:not(:empty) { margin-bottom: 1rem; color: var(--accent); }
+
+.StoryNavigation {
+    display: grid;
+    justify-items: center;
+    gap: .5rem;
+    margin-top: 1.25rem;
+    color: var(--muted);
+    font-size: .9rem;
+    text-align: center;
+}
+
+.SecondaryButton {
+    min-height: 2.75rem;
+    padding: .5rem 1rem;
+    border: 1px solid var(--line);
+    border-radius: .65rem;
+    background: var(--surface);
+    color: var(--accent);
+    font-weight: 650;
+}
+
+.SecondaryButton:hover { background-color: var(--clay); }
 
 .StoryGrid {
     display: grid;
@@ -351,6 +388,7 @@ a { color: inherit; }
 
 .StoryCard {
     --card_border: color-mix(in srgb, var(--text) 13%, var(--card));
+    position: relative;
     display: flex;
     min-width: 0;
     flex-direction: column;
@@ -445,6 +483,7 @@ summary::-webkit-details-marker { display: none; }
 }
 
 .StoryBack p, .RevealButton { pointer-events: auto; }
+.StoryText { white-space: pre-wrap; }
 .StoryPanel[open] .StoryBack { animation: TurnStory 250ms ease-out; }
 
 @keyframes TurnStory {
@@ -481,7 +520,7 @@ summary::-webkit-details-marker { display: none; }
 
 .Reactions { display: flex; align-items: center; gap: .15rem; }
 
-.Reaction summary {
+.Reaction {
     position: relative;
     display: flex;
     min-width: 2.75rem;
@@ -490,24 +529,29 @@ summary::-webkit-details-marker { display: none; }
     justify-content: center;
     gap: .3rem;
     padding-inline: .35rem;
+    border: 0;
     border-radius: .5rem;
+    background: transparent;
     color: var(--muted);
     font-size: .8rem;
     font-weight: 600;
     font-variant-numeric: tabular-nums;
 }
 
-.Reaction summary .Icon { width: 1.05rem; height: 1.05rem; }
-.Reaction summary:hover { background: color-mix(in srgb, var(--surface) 58%, var(--card)); }
+.Reaction .Icon { width: 1.05rem; height: 1.05rem; }
+.Reaction:hover { background: color-mix(in srgb, var(--surface) 58%, var(--card)); }
 
-.Reaction[open] summary {
+.Reaction[aria-pressed="true"] {
     background: color-mix(in srgb, var(--accent) 16%, var(--card));
     color: var(--accent);
     box-shadow: inset 0 0 0 1px color-mix(in srgb, var(--accent) 28%, var(--card));
 }
 
-.Reaction:not([open]) :is(.ReactionUndo, .ReactionActiveCount),
-.Reaction[open] :is(.ReactionAction, .ReactionCount) { display: none; }
+.ReactionStatus:not(:empty) {
+    padding: 0 1rem .75rem;
+    color: var(--accent);
+    font-size: .8rem;
+}
 
 .StoryId {
     color: var(--muted);
@@ -515,36 +559,24 @@ summary::-webkit-details-marker { display: none; }
     white-space: nowrap;
 }
 
-/* Imagem sobre o card, com fechamento nativo ao clicar fora. */
+/* Imagem carregada sob demanda e posicionada sobre o próprio card. */
 .StoryImage {
-    position: fixed;
-    width: min(26rem, calc(100% - 2rem));
-    margin: auto;
-    padding: 0;
+    position: absolute;
+    inset: -1px;
+    z-index: 3;
+    display: grid;
+    place-items: center;
+    padding: 2.75rem 1rem 1rem;
     overflow: hidden;
-    aspect-ratio: 3 / 2;
     border: 1px solid var(--card_border);
     border-radius: 1.125rem;
     background: var(--card);
     box-shadow: 0 .5rem 2rem #22160e35;
 }
 
-.StoryPhoto { position: absolute; inset: 0; background: center / cover no-repeat; }
-#photo_window:popover-open .StoryPhoto { background-image: url("assets/rainy-window.webp"); }
+.StoryPhoto { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; }
+.PhotoStatus { color: var(--muted); font-size: .875rem; text-align: center; }
 .PhotoClose { position: absolute; top: .65rem; right: .65rem; }
-
-@supports (top: anchor(top)) {
-    #Yf8mQ2aK { anchor-name: --photo_window_card; }
-
-    #photo_window {
-        position-anchor: --photo_window_card;
-        inset: anchor(top) auto auto anchor(left);
-        width: anchor-size(width);
-        height: anchor-size(height);
-        margin: 0;
-        aspect-ratio: auto;
-    }
-}
 
 /* Formulário com validação nativa e espaço para teclado em telas pequenas. */
 .WriteDialog {
@@ -600,6 +632,7 @@ summary::-webkit-details-marker { display: none; }
 }
 
 .FormActions p { flex: 1 1 13rem; color: var(--muted); font-size: .78rem; }
+.FormActions p:empty { flex-basis: 0; }
 
 @media (max-width: 54rem) {
     .StoryGrid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
@@ -647,12 +680,12 @@ summary::-webkit-details-marker { display: none; }
     .Hero h1 { font-size: clamp(2.1rem, 9vw, 3.5rem); }
     .HeroDescription { margin-top: .8rem; font-size: .9rem; }
     .SearchArea { padding-block: .65rem; }
-    .SearchField { gap: .35rem; padding-inline-start: .4rem; }
+    .SearchSubmit { width: 1.75rem; }
+    .SearchBar { gap: .25rem; }
     .SearchMode select { padding-inline: .6rem 1.65rem; }
     .SearchMode .Icon { right: .4rem; }
     .StorySection { margin-top: .85rem; padding-bottom: 2rem; }
     .SectionHeader { flex-wrap: wrap; margin-bottom: .85rem; }
-    .DemoLabel { margin: 0; }
     .StoryGrid { grid-template-columns: minmax(0, 1fr); gap: .8rem; }
     .StoryPanel { --face_height: 9rem; }
     .StoryTitle { font-size: clamp(1.55rem, 6vw, 1.95rem); }

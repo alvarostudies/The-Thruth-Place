@@ -7,6 +7,7 @@
     <title>Truth Place | Relatos anônimos</title>
     <link rel="icon" href="assets/favicon.png" type="image/png">
     <link rel="stylesheet" href="styles.css">
+    <script src="app.js" defer></script>
 </head>
 <body id="top">
     <a class="SkipLink" href="#stories">Ir para os relatos</a>
@@ -27,7 +28,7 @@
                     </span>
                 </label>
 
-                <button class="PrimaryButton" type="button" commandfor="write_dialog" command="show-modal">
+                <button class="PrimaryButton" id="open_write_dialog" type="button" aria-haspopup="dialog" disabled>
                     <span class="Icon PenIcon" aria-hidden="true"></span>
                     Escrever relato
                 </button>
@@ -44,13 +45,14 @@
             </div>
         </section>
 
-        <!-- Estrutura da busca que será conectada aos relatos na Milestone 3. -->
-        <search class="SearchArea" aria-label="Busca de relatos" aria-describedby="search_hint">
-            <div class="SearchBar">
-                <label class="SearchField" for="story_search">
+        <search class="SearchArea" aria-label="Busca de relatos">
+            <form class="SearchBar" id="search_form">
+                <button class="SearchSubmit" id="search_submit" type="submit" aria-label="Buscar" title="Buscar" disabled>
                     <span class="Icon SearchIcon" aria-hidden="true"></span>
+                </button>
+                <label class="SearchField" for="story_search">
                     <span class="VisuallyHidden">Pesquisar relatos</span>
-                    <input id="story_search" name="query" type="search" placeholder="Buscar relatos…">
+                    <input id="story_search" name="query" type="search" placeholder="Buscar relatos…" maxlength="64">
                 </label>
                 <div class="SearchMode">
                     <label class="VisuallyHidden" for="search_mode">Buscar por</label>
@@ -60,8 +62,7 @@
                     </select>
                     <span class="Icon ChevronIcon" aria-hidden="true"></span>
                 </div>
-            </div>
-            <span id="search_hint" class="VisuallyHidden">Prévia da busca. A filtragem estará disponível após a integração com a planilha.</span>
+            </form>
         </search>
 
         <section id="stories" class="StorySection" aria-labelledby="stories_title" tabindex="-1">
@@ -70,178 +71,59 @@
                     <h2 id="stories_title">Relatos recentes</h2>
                     <p>Abra um card para ler a história.</p>
                 </div>
-                <span class="DemoLabel">Relatos de exemplo</span>
             </div>
 
-            <!-- Relatos de exemplo com a mesma estrutura de dados da planilha. -->
-            <div class="StoryGrid">
-                <article class="StoryCard ClayCard" id="Yf8mQ2aK" aria-labelledby="story_title_one">
-                    <details class="StoryPanel" name="stories">
-                        <summary class="StoryToggle">
-                            <span class="StoryFront">
-                                <span class="QuoteMark" aria-hidden="true">“</span>
-                                <span class="StoryTitle" id="story_title_one">Voltei à casa da minha avó</span>
-                            </span>
-                            <span class="FlipIconWrap" aria-hidden="true"><span class="Icon FlipIcon"></span></span>
-                        </summary>
-                        <div class="StoryBack">
-                            <p>Chovia quando entrei na cozinha. Fiz um café na xícara que ela sempre guardava para mim e fiquei olhando a janela. Por um segundo, pareceu que ela ia pedir para eu fechar a porta por causa do vento.</p>
-                            <button class="RevealButton" type="button" popovertarget="photo_window">
-                                <span class="Icon ImageIcon" aria-hidden="true"></span> Revelar imagem
-                            </button>
-                        </div>
-                    </details>
-                    <footer class="StoryFooter">
-                        <div class="Reactions" role="group" aria-label="Reações">
-                            <details class="Reaction LikeReaction" name="reaction_Yf8mQ2aK">
-                                <summary><span class="Icon HeartIcon" aria-hidden="true"></span><span class="ReactionAction VisuallyHidden">Curtir</span><span class="ReactionUndo VisuallyHidden">Remover curtida</span><span class="ReactionCount">24</span><span class="ReactionActiveCount">25</span></summary>
-                            </details>
-                            <details class="Reaction" name="reaction_Yf8mQ2aK">
-                                <summary><span class="Icon ThumbIcon" aria-hidden="true"></span><span class="ReactionAction VisuallyHidden">Não curtir</span><span class="ReactionUndo VisuallyHidden">Remover dislike</span><span class="ReactionCount">2</span><span class="ReactionActiveCount">3</span></summary>
-                            </details>
-                        </div>
-                        <span class="StoryId" aria-label="ID Yf8mQ2aK">#Yf8mQ2aK</span>
-                    </footer>
-                    <div class="StoryImage" id="photo_window" popover role="group" aria-label="Imagem do relato">
-                        <div class="StoryPhoto" role="img" aria-label="Uma xícara de café junto a uma janela molhada de chuva"></div>
-                        <button class="IconButton PhotoClose" type="button" popovertarget="photo_window" popovertargetaction="hide" aria-label="Fechar imagem" autofocus>
-                            <span class="Icon CloseIcon" aria-hidden="true"></span>
-                        </button>
-                    </div>
-                </article>
-
-                <article class="StoryCard WheatCard" id="hP3vT6cR" aria-labelledby="story_title_two">
-                    <details class="StoryPanel" name="stories">
-                        <summary class="StoryToggle">
-                            <span class="StoryFront">
-                                <span class="QuoteMark" aria-hidden="true">“</span>
-                                <span class="StoryTitle" id="story_title_two">A mensagem que nunca enviei</span>
-                            </span>
-                            <span class="FlipIconWrap" aria-hidden="true"><span class="Icon FlipIcon"></span></span>
-                        </summary>
-                        <div class="StoryBack">
-                            <p>Escrevi uma mensagem enorme pedindo desculpas. Reli tantas vezes que decorei as primeiras linhas. Acabei encontrando a pessoa na rua e tudo o que consegui dizer foi «que bom te ver». Foi um começo.</p>
-                        </div>
-                    </details>
-                    <footer class="StoryFooter">
-                        <div class="Reactions" role="group" aria-label="Reações">
-                            <details class="Reaction LikeReaction" name="reaction_hP3vT6cR">
-                                <summary><span class="Icon HeartIcon" aria-hidden="true"></span><span class="ReactionAction VisuallyHidden">Curtir</span><span class="ReactionUndo VisuallyHidden">Remover curtida</span><span class="ReactionCount">18</span><span class="ReactionActiveCount">19</span></summary>
-                            </details>
-                            <details class="Reaction" name="reaction_hP3vT6cR">
-                                <summary><span class="Icon ThumbIcon" aria-hidden="true"></span><span class="ReactionAction VisuallyHidden">Não curtir</span><span class="ReactionUndo VisuallyHidden">Remover dislike</span><span class="ReactionCount">1</span><span class="ReactionActiveCount">2</span></summary>
-                            </details>
-                        </div>
-                        <span class="StoryId" aria-label="ID hP3vT6cR">#hP3vT6cR</span>
-                    </footer>
-                </article>
-
-                <article class="StoryCard SageCard" id="wN4sL9eB" aria-labelledby="story_title_three">
-                    <details class="StoryPanel" name="stories">
-                        <summary class="StoryToggle">
-                            <span class="StoryFront">
-                                <span class="QuoteMark" aria-hidden="true">“</span>
-                                <span class="StoryTitle" id="story_title_three">Meu primeiro almoço sozinho</span>
-                            </span>
-                            <span class="FlipIconWrap" aria-hidden="true"><span class="Icon FlipIcon"></span></span>
-                        </summary>
-                        <div class="StoryBack">
-                            <p>Pedi uma mesa para um e quase inventei que alguém estava a caminho. No fim, comi devagar, pedi sobremesa e deixei o celular na bolsa. Fazia tempo que eu não me fazia companhia.</p>
-                        </div>
-                    </details>
-                    <footer class="StoryFooter">
-                        <div class="Reactions" role="group" aria-label="Reações">
-                            <details class="Reaction LikeReaction" name="reaction_wN4sL9eB">
-                                <summary><span class="Icon HeartIcon" aria-hidden="true"></span><span class="ReactionAction VisuallyHidden">Curtir</span><span class="ReactionUndo VisuallyHidden">Remover curtida</span><span class="ReactionCount">31</span><span class="ReactionActiveCount">32</span></summary>
-                            </details>
-                            <details class="Reaction" name="reaction_wN4sL9eB">
-                                <summary><span class="Icon ThumbIcon" aria-hidden="true"></span><span class="ReactionAction VisuallyHidden">Não curtir</span><span class="ReactionUndo VisuallyHidden">Remover dislike</span><span class="ReactionCount">0</span><span class="ReactionActiveCount">1</span></summary>
-                            </details>
-                        </div>
-                        <span class="StoryId" aria-label="ID wN4sL9eB">#wN4sL9eB</span>
-                    </footer>
-                </article>
-
-                <article class="StoryCard RoseCard" id="Aq6gM4yH" aria-labelledby="story_title_four">
-                    <details class="StoryPanel" name="stories">
-                        <summary class="StoryToggle">
-                            <span class="StoryFront">
-                                <span class="QuoteMark" aria-hidden="true">“</span>
-                                <span class="StoryTitle" id="story_title_four">Voltei a desenhar aos 34</span>
-                            </span>
-                            <span class="FlipIconWrap" aria-hidden="true"><span class="Icon FlipIcon"></span></span>
-                        </summary>
-                        <div class="StoryBack">
-                            <p>Comprei um caderno no caminho de casa e passei a primeira noite desenhando a vista da cozinha. A pia ficou torta, a cadeira ficou gigante e eu perdi a noção do tempo. Senti saudade disso.</p>
-                        </div>
-                    </details>
-                    <footer class="StoryFooter">
-                        <div class="Reactions" role="group" aria-label="Reações">
-                            <details class="Reaction LikeReaction" name="reaction_Aq6gM4yH">
-                                <summary><span class="Icon HeartIcon" aria-hidden="true"></span><span class="ReactionAction VisuallyHidden">Curtir</span><span class="ReactionUndo VisuallyHidden">Remover curtida</span><span class="ReactionCount">12</span><span class="ReactionActiveCount">13</span></summary>
-                            </details>
-                            <details class="Reaction" name="reaction_Aq6gM4yH">
-                                <summary><span class="Icon ThumbIcon" aria-hidden="true"></span><span class="ReactionAction VisuallyHidden">Não curtir</span><span class="ReactionUndo VisuallyHidden">Remover dislike</span><span class="ReactionCount">1</span><span class="ReactionActiveCount">2</span></summary>
-                            </details>
-                        </div>
-                        <span class="StoryId" aria-label="ID Aq6gM4yH">#Aq6gM4yH</span>
-                    </footer>
-                </article>
-
-                <article class="StoryCard SageCard" id="rF2uX8kD" aria-labelledby="story_title_five">
-                    <details class="StoryPanel" name="stories">
-                        <summary class="StoryToggle">
-                            <span class="StoryFront">
-                                <span class="QuoteMark" aria-hidden="true">“</span>
-                                <span class="StoryTitle" id="story_title_five">Vizinhos de janela</span>
-                            </span>
-                            <span class="FlipIconWrap" aria-hidden="true"><span class="Icon FlipIcon"></span></span>
-                        </summary>
-                        <div class="StoryBack">
-                            <p>Minha vizinha rega as plantas quando eu preparo o jantar. Há meses trocamos acenos pela janela. Ontem ela bateu na minha porta com uma muda de manjericão e finalmente aprendi o nome dela.</p>
-                        </div>
-                    </details>
-                    <footer class="StoryFooter">
-                        <div class="Reactions" role="group" aria-label="Reações">
-                            <details class="Reaction LikeReaction" name="reaction_rF2uX8kD">
-                                <summary><span class="Icon HeartIcon" aria-hidden="true"></span><span class="ReactionAction VisuallyHidden">Curtir</span><span class="ReactionUndo VisuallyHidden">Remover curtida</span><span class="ReactionCount">21</span><span class="ReactionActiveCount">22</span></summary>
-                            </details>
-                            <details class="Reaction" name="reaction_rF2uX8kD">
-                                <summary><span class="Icon ThumbIcon" aria-hidden="true"></span><span class="ReactionAction VisuallyHidden">Não curtir</span><span class="ReactionUndo VisuallyHidden">Remover dislike</span><span class="ReactionCount">0</span><span class="ReactionActiveCount">1</span></summary>
-                            </details>
-                        </div>
-                        <span class="StoryId" aria-label="ID rF2uX8kD">#rF2uX8kD</span>
-                    </footer>
-                </article>
-
-                <article class="StoryCard WheatCard" id="sV5jC7zP" aria-labelledby="story_title_six">
-                    <details class="StoryPanel" name="stories">
-                        <summary class="StoryToggle">
-                            <span class="StoryFront">
-                                <span class="QuoteMark" aria-hidden="true">“</span>
-                                <span class="StoryTitle" id="story_title_six">O dia em que eu disse não</span>
-                            </span>
-                            <span class="FlipIconWrap" aria-hidden="true"><span class="Icon FlipIcon"></span></span>
-                        </summary>
-                        <div class="StoryBack">
-                            <p>Eu ia aceitar por costume. Respirei e disse que não podia. A pessoa respondeu «tudo bem» e mudou de assunto. Passei o resto do dia pensando em quantos sins eu tinha dado por medo daquela conversa.</p>
-                        </div>
-                    </details>
-                    <footer class="StoryFooter">
-                        <div class="Reactions" role="group" aria-label="Reações">
-                            <details class="Reaction LikeReaction" name="reaction_sV5jC7zP">
-                                <summary><span class="Icon HeartIcon" aria-hidden="true"></span><span class="ReactionAction VisuallyHidden">Curtir</span><span class="ReactionUndo VisuallyHidden">Remover curtida</span><span class="ReactionCount">16</span><span class="ReactionActiveCount">17</span></summary>
-                            </details>
-                            <details class="Reaction" name="reaction_sV5jC7zP">
-                                <summary><span class="Icon ThumbIcon" aria-hidden="true"></span><span class="ReactionAction VisuallyHidden">Não curtir</span><span class="ReactionUndo VisuallyHidden">Remover dislike</span><span class="ReactionCount">2</span><span class="ReactionActiveCount">3</span></summary>
-                            </details>
-                        </div>
-                        <span class="StoryId" aria-label="ID sV5jC7zP">#sV5jC7zP</span>
-                    </footer>
-                </article>
+            <p class="PageNotice" id="page_notice" role="status"></p>
+            <div class="StoryGrid" id="story_grid"></div>
+            <div class="StoryNavigation">
+                <p id="story_status" role="status"></p>
+                <button class="SecondaryButton" id="more_stories" type="button" hidden>Carregar mais</button>
+                <button class="SecondaryButton" id="retry_stories" type="button" hidden>Tentar novamente</button>
             </div>
+            <noscript><p>Ative o JavaScript para ler, enviar e reagir aos relatos.</p></noscript>
         </section>
     </main>
+
+    <template id="story_template">
+        <article class="StoryCard">
+            <details class="StoryPanel" name="stories">
+                <summary class="StoryToggle">
+                    <span class="StoryFront">
+                        <span class="QuoteMark" aria-hidden="true">“</span>
+                        <span class="StoryTitle"></span>
+                    </span>
+                    <span class="FlipIconWrap" aria-hidden="true"><span class="Icon FlipIcon"></span></span>
+                </summary>
+                <div class="StoryBack">
+                    <p class="StoryText"></p>
+                    <button class="RevealButton" type="button" aria-expanded="false" hidden>
+                        <span class="Icon ImageIcon" aria-hidden="true"></span> Revelar imagem
+                    </button>
+                </div>
+            </details>
+            <footer class="StoryFooter">
+                <div class="Reactions" role="group" aria-label="Reações">
+                    <button class="Reaction" type="button" data-reaction="like" aria-pressed="false">
+                        <span class="Icon HeartIcon" aria-hidden="true"></span>
+                        <span class="ReactionCount" aria-hidden="true"></span>
+                    </button>
+                    <button class="Reaction" type="button" data-reaction="dislike" aria-pressed="false">
+                        <span class="Icon ThumbIcon" aria-hidden="true"></span>
+                        <span class="ReactionCount" aria-hidden="true"></span>
+                    </button>
+                </div>
+                <span class="StoryId"></span>
+            </footer>
+            <p class="ReactionStatus" role="status"></p>
+            <div class="StoryImage" role="group" aria-label="Imagem do relato" hidden>
+                <p class="PhotoStatus" role="status"></p>
+                <img class="StoryPhoto" alt="Imagem anexada ao relato" referrerpolicy="no-referrer" decoding="async" hidden>
+                <button class="IconButton PhotoClose" type="button" aria-label="Fechar imagem">
+                    <span class="Icon CloseIcon" aria-hidden="true"></span>
+                </button>
+            </div>
+        </article>
+    </template>
 
     <dialog class="WriteDialog" id="write_dialog" aria-labelledby="write_title" closedby="any">
         <div class="DialogHeader">
@@ -249,13 +131,12 @@
                 <h2 id="write_title">Escrever relato</h2>
                 <p>Você pode contar sua história de forma anônima.</p>
             </div>
-            <button class="IconButton" type="button" commandfor="write_dialog" command="close" aria-label="Fechar formulário">
+            <button class="IconButton" id="close_write_dialog" type="button" aria-label="Fechar formulário">
                 <span class="Icon CloseIcon" aria-hidden="true"></span>
             </button>
         </div>
 
-        <!-- O método dialog permite validar os campos na prévia sem enviar os dados. -->
-        <form class="WriteForm" method="dialog">
+        <form class="WriteForm" id="write_form" method="post">
             <div class="FormField">
                 <div class="FieldHeading">
                     <label for="story_title">Título</label>
@@ -278,8 +159,8 @@
                 <input id="image_url" name="image_url" type="url" placeholder="https://" maxlength="128" aria-describedby="image_limit">
             </div>
             <div class="FormActions">
-                <p>A publicação estará disponível após a integração com a planilha.</p>
-                <button class="PrimaryButton" type="submit">Concluir prévia</button>
+                <p id="write_status" role="status"></p>
+                <button class="PrimaryButton" id="publish_story" type="submit">Publicar relato</button>
             </div>
         </form>
     </dialog>
