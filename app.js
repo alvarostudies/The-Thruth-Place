@@ -20,6 +20,8 @@ const page_notice = document.getElementById("page_notice");
 const search_form = document.getElementById("search_form");
 const search_input = document.getElementById("story_search");
 const search_mode = document.getElementById("search_mode");
+const age_dialog = document.getElementById("age_dialog");
+const confirm_age = document.getElementById("confirm_age");
 const write_dialog = document.getElementById("write_dialog");
 const write_form = document.getElementById("write_form");
 const write_status = document.getElementById("write_status");
@@ -178,7 +180,7 @@ function MatchingIds(view) {
 }
 
 async function LoadView(view) {
-    if (view.loading || view !== active_view) {
+    if (age_dialog.open || view.loading || view !== active_view) {
         return;
     }
 
@@ -556,7 +558,7 @@ async function SubmitStory(event) {
     }
 }
 
-// Registra os controles da página e inicia a primeira leitura.
+// Registra os controles da página.
 search_form.addEventListener("submit", SubmitSearch);
 search_input.addEventListener("input", () => {
     search_input.setCustomValidity("");
@@ -602,6 +604,17 @@ for (const field of [title_field, body_field, image_field]) {
     field.addEventListener("input", () => field.setCustomValidity(""));
 }
 
-document.getElementById("search_submit").disabled = false;
-open_write_dialog.disabled = false;
-ShowView(feed_view);
+// Libera a leitura após a confirmação e repete a pergunta ao retornar pelo histórico.
+age_dialog.addEventListener("cancel", (event) => event.preventDefault());
+confirm_age.addEventListener("click", () => {
+    age_dialog.close();
+    document.getElementById("search_submit").disabled = false;
+    open_write_dialog.disabled = false;
+    ShowView(active_view);
+});
+window.addEventListener("pageshow", (event) => {
+    if (event.persisted && !age_dialog.open) {
+        age_dialog.showModal();
+    }
+});
+age_dialog.showModal();

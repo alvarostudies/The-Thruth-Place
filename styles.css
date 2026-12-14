@@ -579,7 +579,7 @@ summary::-webkit-details-marker { display: none; }
 .PhotoClose { position: absolute; top: .65rem; right: .65rem; }
 
 /* Formulário com validação nativa e espaço para teclado em telas pequenas. */
-.WriteDialog {
+.AgeDialog, .WriteDialog {
     width: min(35rem, calc(100% - 1.75rem));
     max-height: calc(100% - 1.75rem);
     padding: clamp(1.15rem, 4vw, 1.9rem);
@@ -590,11 +590,34 @@ summary::-webkit-details-marker { display: none; }
     box-shadow: 0 1.25rem 5rem #20100645;
 }
 
-.WriteDialog::backdrop { background: #2f2017a8; }
+.AgeDialog::backdrop, .WriteDialog::backdrop { background: #2f2017a8; }
 .DialogHeader { display: flex; justify-content: space-between; align-items: start; gap: .65rem; }
 .DialogHeader .IconButton { flex: 0 0 auto; }
 .DialogHeader h2 { font-size: clamp(1.9rem, 5vw, 2.5rem); }
 .DialogHeader p { margin-top: .35rem; color: var(--muted); font-size: .875rem; }
+
+.AgeDialog { width: min(30rem, calc(100% - 1.75rem)); }
+.AgeDialog::backdrop { backdrop-filter: blur(5px); }
+.AgeDialog .DialogHeader { justify-content: center; text-align: center; }
+.AgeDialog h2:focus { outline: none; }
+
+.AgeActions {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: center;
+    gap: .65rem;
+    margin-top: 1.5rem;
+}
+
+.AgeActions > * { flex: 1 1 10rem; }
+.AgeActions .SecondaryButton {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: .875rem;
+    text-decoration: none;
+}
+
 .WriteForm { display: grid; gap: .95rem; margin-top: 1.25rem; }
 .FormField { display: grid; gap: .35rem; }
 
